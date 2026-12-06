@@ -476,6 +476,7 @@ namespace OnceHumanBlueprint
                     string msg = string.Format("설계도 툴팁을 찾지 못했습니다 ({0}ms)", r.Ms);
                     if (manual)
                     {
+                        last = null; cardAction.Visible = false;          // 이전 설계도의 수치 막대/추가·제거 버튼이 남지 않게 한다
                         overlay.SetState("idle", msg);
                         UpdateCard("idle", null, msg);
                         Log.Write("툴팁을 찾지 못함 (" + r.Ms + "ms)");

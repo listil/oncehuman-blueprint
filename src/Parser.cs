@@ -112,6 +112,11 @@ namespace OnceHumanBlueprint
             else if (bracket != null && Rules.KnownStyles.Contains(bracket)) r.Style = bracket;
             else if (tmod != null && tmod == bracket) r.Style = tmod;      // 새 스타일은 두 곳에서 같게 읽힐 때만 인정
 
+            // 제목의 수식어를 못 읽었는데(툴팁 제목이 화면 밖으로 잘림 등) 대괄호가 '간편' 이면, 실제 모듈은 제목의 다른 이름(예: 휴대용)일 수 있다.
+            // '간편' 은 필요 목록에 넣는 이름이 아니므로 그대로 확정하면 필요한 모듈을 '불필요' 로 놓친다 -> 확정하지 않는다.
+            bool titleModMissing = false;
+            if (bracket == "간편" && (tmod == null || !Rules.KnownStyles.Contains(tmod))) { r.Style = null; titleModMissing = true; }
+
             // 수치 줄: 값 [최소-최대]
             List<Stat> stats = new List<Stat>();
             for (int li = 0; li < lines.Count; li++)
@@ -153,7 +158,11 @@ namespace OnceHumanBlueprint
             if (eff != null) r.Effect = eff.Kind;
 
             if (r.Weapon == null) { r.Reason = "무기 종류 판독 실패"; return r; }
-            if (r.Style == null) { r.Reason = "스타일 판독 실패"; return r; }
+            if (r.Style == null)
+            {
+                r.Reason = titleModMissing ? "모듈 이름(제목) 판독 실패 - 툴팁 제목이 화면 밖으로 잘렸는지 확인하고 다시 스캔" : "스타일 판독 실패";
+                return r;
+            }
             if (uniq.Count < 2 || r.Effect == null || r.Effect == "?") { r.Reason = "수치 판독 실패"; return r; }
             r.Valid = true;
 
