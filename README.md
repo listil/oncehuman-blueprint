@@ -3,6 +3,8 @@
 호버한 **튜닝 설계도** 툴팁을 화면에서 읽어, 내가 정한 필요 모듈인지 즉시 판정하는 Windows 프로그램입니다.
 (창 모드 / 한국어 클라이언트, Windows 내장 OCR 사용, 단일 exe)
 
+![Once Human 설계도 판별기 화면](docs/screenshot.png)
+
 ## 다운로드
 
 [Releases](../../releases/latest)에서 `OnceHumanBlueprint.exe` 를 받아 실행하세요. 설치는 필요 없습니다.

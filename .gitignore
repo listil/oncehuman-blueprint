@@ -6,3 +6,4 @@ config.json
 captures/
 bp_scan.ps1
 run.bat
+!docs/*.png
