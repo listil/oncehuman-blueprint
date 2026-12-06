@@ -1,0 +1,8 @@
+dist/
+*.zip
+*.png
+*.log
+config.json
+captures/
+bp_scan.ps1
+run.bat
