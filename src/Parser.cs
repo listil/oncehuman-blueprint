@@ -85,8 +85,15 @@ namespace OnceHumanBlueprint
             // 무기 종류: 제목 -> "~에 적용됩니다"(총기) / "활과 석궁에 사용 가능합니다"(석궁)
             List<string> src = new List<string>();
             if (title != null) src.Add(Rules.Norm(title.Text));
-            foreach (OcrLineInfo l in lines) if (Regex.IsMatch(l.Text, @"적용|사용\s*가능")) src.Add(Rules.Norm(l.Text));
+            // 툴팁이 화면 오른쪽 끝에서 잘리면 "적용됩니다" 가 "적&" 처럼 깨지므로 "시리즈 ~총" 줄도 근거로 쓴다
+            foreach (OcrLineInfo l in lines) if (Regex.IsMatch(l.Text, @"적용|사용\s*가능|시리즈|에\s*적")) src.Add(Rules.Norm(l.Text));
             foreach (string s in src) { r.Weapon = Rules.WeaponOf(s); if (r.Weapon != null) break; }
+            if (r.Weapon == null && title != null)       // 제목에 "휴대용 저격" 처럼 줄여 쓰인 경우
+            {
+                string tn = Rules.Norm(title.Text);
+                foreach (string[] sw in new string[][] { new string[] { "기관단", "기관단총" }, new string[] { "산탄", "산탄총" }, new string[] { "저격", "저격총" } })
+                    if (tn.Contains(sw[0])) { r.Weapon = sw[1]; break; }
+            }
 
             // 모듈 이름: 제목의 수식어("휴대용 석궁" -> 휴대용)를 우선, [간편 스타일] 줄은 보조
             string bracket = null, tmod = null;
