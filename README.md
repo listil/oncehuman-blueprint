@@ -7,7 +7,9 @@
 
 ## 다운로드
 
-[Releases](../../releases/latest)에서 `OnceHumanBlueprint.exe` 를 받아 실행하세요. 설치는 필요 없습니다.
+**[⬇ OnceHumanBlueprint.exe 최신 버전 다운로드](https://github.com/listil/oncehuman-blueprint/releases/latest/download/OnceHumanBlueprint.exe)**
+
+받은 exe 를 실행하면 됩니다. 설치는 필요 없습니다. 이전 버전과 변경 내용은 [Releases](https://github.com/listil/oncehuman-blueprint/releases) 에서 볼 수 있습니다.
 
 > 서명되지 않은 프로그램이라 SmartScreen 경고가 뜰 수 있습니다. **추가 정보 → 실행** 을 누르면 됩니다.
 
