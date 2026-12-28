@@ -489,7 +489,7 @@ namespace OnceHumanBlueprint
                     Judgement j = r.J;
                     last = j;
                     string text = Parser.Format(j) + "  (" + r.Ms + "ms)";
-                    overlay.SetState(j.Status, text);
+                    overlay.SetResult(j, r.Ms, cfg.minPercent);
                     UpdateCard(j.Status, j, "(" + r.Ms + "ms)");
                     cardAction.Visible = j.Valid && j.Style != null;
                     if (cardAction.Visible) cardAction.Text = cfg.IsWanted(j.Weapon, j.Module) ? "필요 목록에서 제거" : "필요 목록에 추가";
